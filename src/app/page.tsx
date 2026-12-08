@@ -9,39 +9,114 @@ export default function Home() {
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [selectedObraIndex, setSelectedObraIndex] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
 
   const projects = [
     {
-      id: 'ph-recoleta',
-      title: "PH Recoleta",
-      type: "Interiorismo & Reforma",
-      description: "Una intervención integral en un PH de época donde la materialidad es la protagonista. Se destaca el uso de mármoles bookmatched, griferías de bronce y una búsqueda de calidez a través de texturas de piedra y madera.",
-      stats: { lote: 'N/A', cubiertos: '120 m²', semicubiertos: '15 m²' },
-      thumbnail: "/img/staircase-top.jpg",
+      id: 'st332',
+      title: "Casa ST-332",
+      type: "Barrio Santo Tomás | Pilar",
+      description: "Una oportunidad de inversión estratégica diseñada para la vida contemporánea. El proyecto se define por su eficiencia espacial y una estética minimalista de alto impacto.",
+      specs: [
+        { label: 'Lote', value: '600 m²' },
+        { label: 'Cubierta', value: '140 m²' },
+        { label: 'Semicubierta', value: '42 m²' }
+      ],
+      thumbnail: "/img/ST332-Frente-Dia-Final.png",
       images: [
-        { src: "/img/staircase-top.jpg", alt: "Escalera Caracol Cenital", label: "Escalera de Diseño - Vista Cenital" },
-        { src: "/img/bathroom-luxury.jpg", alt: "Baño Lujo", label: "Suite Principal - Calacatta & Luz" },
-        { src: "/img/stone-bath.jpg", alt: "Baño Piedra", label: "Segundo Baño - Texturas Naturales" },
-        { src: "/img/staircase-side.jpg", alt: "Escalera Lateral", label: "Detalle Escultórico de Obra" },
-        { src: "/img/marble-detail.jpg", alt: "Detalle Marmol", label: "Mármol Bookmatched - Precisión" }
+        { src: "/img/ST332-Frente-Dia-Final.png", alt: "Frente Casa ST-332 Día", label: "Fachada Principal - Versión Día" },
+        { src: "/img/ST332-Frente Nocturno.png", alt: "Frente Casa ST-332", label: "Fachada Principal - Acceso Nocturno" },
+        { src: "/img/ST332-Contrafrente Nocturno A.png", alt: "Contrafrente Casa ST-332", label: "Fachada Contrafrente - Galería" },
+        { src: "/img/ST332-Contrafrente Nocturno B.png", alt: "Contrafrente Pileta ST-332", label: "Galería y Pileta" }
       ]
     },
     {
-      id: 'st332',
-      title: "Casa ST332",
-      type: "Barrio Santo Tomás | Pilar",
-      description: "Una oportunidad de inversión estratégica diseñada para la vida contemporánea. El proyecto se define por su eficiencia espacial y una estética minimalista de alto impacto.",
-      stats: { lote: '600 m²', cubiertos: '140 m²', semicubiertos: '42 m²' },
-      thumbnail: "/img/ST332-Frente-Dia-Final.png",
+      id: 'coronel-diaz',
+      title: "Coronel Diaz 2142",
+      type: "Art Tower | Palermo",
+      description: "Renovación integral orientada a la integración del espacio, modernización de baño y equipamiento. Se proyectaron líneas puras en mesadas blancas, vanitory suspendido, iluminación LED perimetral y revestimientos pétreos de gran formato.",
+      specs: [
+        { label: 'Ubicación', value: 'Palermo, Capital Federal' },
+        { label: 'Alcance', value: 'Reforma integral de baño principal' },
+        { label: 'Estado', value: 'Terminado' }
+      ],
+      thumbnail: "/img/coronel-diaz-01.png",
       images: [
-        { src: "/img/ST332-Frente-Dia-Final.png", alt: "Frente Casa ST332 Día", label: "Fachada Principal - Versión Día" },
-        { src: "/img/ST332-Frente Nocturno.png", alt: "Frente Casa ST332", label: "Fachada Principal - Acceso Nocturno" },
-        { src: "/img/ST332-Contrafrente Nocturno A.png", alt: "Contrafrente Casa ST332", label: "Fachada Contrafrente - Galería" },
-        { src: "/img/ST332-Contrafrente Nocturno B.png", alt: "Contrafrente Pilta 332", label: "Galería y Pileta" }
+        { src: "/img/coronel-diaz-01.png", alt: "Coronel Díaz 2142 - Baño Principal", label: "Baño Principal - Vanitory Suspendido & Luz Perimetral" },
+        { src: "/img/coronel-diaz-02.png", alt: "Coronel Díaz 2142 - Vista General", label: "Vista General - Calacatta & Nicho Iluminado" },
+        { src: "/img/coronel-diaz-03.png", alt: "Coronel Díaz 2142 - Sector Ducha", label: "Sector Ducha - Piedra Gris & Desagüe Lineal" },
+        { src: "/img/coronel-diaz-antes-01.png", alt: "Coronel Díaz 2142 - Antes", label: "Estado Previo - Antes de la Reforma" },
+        { src: "/img/coronel-diaz-antes-02.png", alt: "Coronel Díaz 2142 - Antes Hidromasaje", label: "Estado Previo - Sector Bañera Original" }
       ]
+    },
+    {
+      id: 'larrea',
+      title: "Larrea 1263",
+      type: "Larrea | Recoleta",
+      description: "Intervención completa en cocina, lavadero, toilette y baño. Se utilizaron materiales de primera calidad en todos sus ambientes, dándole claridad en la elección de los tonos, carpintería a medida y luminosidad.",
+      specs: [
+        { label: 'Ubicación', value: 'Recoleta, Capital Federal' },
+        { label: 'Alcance', value: 'Cocina, Lavadero, Toilette y Baño' },
+        { label: 'Estado', value: 'Terminado' }
+      ],
+      thumbnail: "/img/larrea-03.png",
+      images: [
+        { src: "/img/larrea-03.png", alt: "Larrea 1263 - Cocina Reformada", label: "Cocina - Carpintería Minimalista & Nichos en Madera" },
+        { src: "/img/larrea-04.png", alt: "Larrea 1263 - Lavadero Integrado", label: "Lavadero Integrado - Cuarzo & Luz Bajo Mesada" },
+        { src: "/img/larrea-01.png", alt: "Larrea 1263 - Baño Principal", label: "Baño Principal - Mesada Volada & Mampara Cromada" },
+        { src: "/img/larrea-02.png", alt: "Larrea 1263 - Sector Ducha", label: "Sector Ducha - Porcelanato Arena & Desagüe Lineal" },
+        { src: "/img/larrea-05.png", alt: "Larrea 1263 - Toilette", label: "Toilette - Espejo Retroiluminado & Estuco Cálido" }
+      ]
+    },
+    {
+      id: 'malabia',
+      title: "Malabia 2360",
+      type: "Malabia | Palermo",
+      description: "Actualización contemporánea de núcleos húmedos con placas Calacatta de piso a techo, gargantas lineales de luz en cielorraso y mobiliario suspendido en nogal que aporta calidez y precisión constructiva.",
+      specs: [
+        { label: 'Ubicación', value: 'Palermo, Capital Federal' },
+        { label: 'Alcance', value: 'Reforma de baños' },
+        { label: 'Estado', value: 'Terminado' }
+      ],
+      thumbnail: "/img/malabia-01.png",
+      images: [
+        { src: "/img/malabia-01.png", alt: "Malabia 2360 - Baño Completo", label: "Baño Completo - Calacatta & Garganta LED Perimetral" },
+        { src: "/img/malabia-02.png", alt: "Malabia 2360 - Vanitory en Nogal", label: "Vanitory Flotante en Nogal & Bacha Integrada" }
+      ]
+    }
+  ];
+
+  const obraPhotos = [
+    {
+      src: "/img/bc-santo-tomas-03.png",
+      alt: "Obra Cantiere - Estructura de Galería y Columnas",
+      stage: "01 · Estructura",
+      title: "Columnas & Encofrado de Galería",
+      detail: "Mampostería portante con aislación hidrófuga en base, apuntalamiento metálico y encofrado de vigas de encadenado."
+    },
+    {
+      src: "/img/bc-santo-tomas-02.png",
+      alt: "Obra Cantiere - Armado de Losa Nervurada",
+      stage: "02 · Losa",
+      title: "Armado de Losa & Malla Estructural",
+      detail: "Tendida de viguetas pretensadas, bloques de EPS de alta densidad y malla de repartición lista para hormigonado."
+    },
+    {
+      src: "/img/bc-santo-tomas-01.png",
+      alt: "Obra Cantiere - Mampostería e Instalaciones",
+      stage: "03 · Albañilería",
+      title: "Mampostería & Bombeo de Hormigón",
+      detail: "Elevación de muros exteriores, cajón hidrófugo perimetral y tendido de cañería para llenado de losa."
+    },
+    {
+      src: "/img/bc-santo-tomas-04.png",
+      alt: "Obra Cantiere - Tabiquería Interior y Cubierta",
+      stage: "04 · Cubierta",
+      title: "Tabiquería & Estructura de Cubierta",
+      detail: "Definición de núcleos húmedos, bajadas sanitarias y alineación de viguetas previo al cierre de losa."
     }
   ];
 
@@ -55,6 +130,24 @@ export default function Home() {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (selectedObraIndex !== null) setSelectedObraIndex(null);
+        if (selectedProject) setSelectedProject(null);
+      }
+      if (selectedObraIndex !== null) {
+        if (e.key === 'ArrowRight') {
+          setSelectedObraIndex((prev) => (prev !== null ? (prev + 1) % obraPhotos.length : null));
+        } else if (e.key === 'ArrowLeft') {
+          setSelectedObraIndex((prev) => (prev !== null ? (prev - 1 + obraPhotos.length) % obraPhotos.length : null));
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedObraIndex, selectedProject, obraPhotos.length]);
 
   const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
@@ -90,6 +183,7 @@ export default function Home() {
             <li><a href="#projects" className="nav-link">Proyectos</a></li>
             <li><a href="#about" className="nav-link">Estudio</a></li>
             <li><a href="#process" className="nav-link">Proceso</a></li>
+            <li><a href="#obra" className="nav-link">Obra</a></li>
             <li><a href="#services" className="nav-link">Servicios</a></li>
           </ul>
         </nav>
@@ -115,6 +209,7 @@ export default function Home() {
             { label: 'Proyectos', href: '#projects' },
             { label: 'Estudio', href: '#about' },
             { label: 'Proceso', href: '#process' },
+            { label: 'Obra', href: '#obra' },
             { label: 'Servicios', href: '#services' }
           ].map((item, i) => (
             <div key={item.label} style={{ transitionDelay: `${i * 0.1}s` }} className="mobile-nav-link">
@@ -141,7 +236,7 @@ export default function Home() {
           >
             <Image
               src="/img/ST332-Frente-Dia-Final.png"
-              alt="Arquitectura Cantiere - Casa ST332"
+              alt="Arquitectura Cantiere - Casa ST-332"
               fill
               style={{ objectFit: 'cover', objectPosition: 'center' }}
               priority
@@ -214,7 +309,7 @@ export default function Home() {
           </div>
         </Reveal>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(450px, 1fr))', gap: '3rem' }}>
+        <div className="projects-grid">
           {projects.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.1}>
               <div
@@ -222,13 +317,13 @@ export default function Home() {
                 style={{ cursor: 'pointer', position: 'relative', overflow: 'hidden', borderRadius: '4px' }}
                 onClick={() => setSelectedProject(project)}
               >
-                <div style={{ position: 'relative', height: '400px', width: '100%', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', height: '100%', width: '100%', overflow: 'hidden' }}>
                   <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.8 }} style={{ height: '100%' }}>
                     <Image src={project.thumbnail} alt={project.title} fill style={{ objectFit: 'cover' }} />
                   </motion.div>
-                  <div className="card-overlay" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2.5rem', background: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)', transition: '0.3s' }}>
+                  <div className="card-overlay" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2.5rem', background: 'linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 55%, transparent 100%)', transition: '0.3s' }}>
                     <span style={{ fontSize: '0.65rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.15rem' }}>{project.type}</span>
-                    <h3 className="serif" style={{ fontSize: '2rem', marginTop: '0.5rem' }}>{project.title}</h3>
+                    <h3 className="serif" style={{ fontSize: '2rem', marginTop: '0.5rem' }}>{renderEditorialTitle(project.title)}</h3>
                     <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', opacity: 0 }} className="card-cta">
                       <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.1rem' }}>Ver Proyecto</span>
                       <div style={{ width: '30px', height: '1px', backgroundColor: 'var(--accent)' }}></div>
@@ -262,7 +357,7 @@ export default function Home() {
                   title={selectedProject.title}
                   type={selectedProject.type}
                   description={selectedProject.description}
-                  stats={selectedProject.stats}
+                  specs={selectedProject.specs}
                   images={selectedProject.images}
                 />
               </div>
@@ -369,7 +464,7 @@ export default function Home() {
             ].map((step, i) => (
               <Reveal key={i} delay={i * 0.2}>
                 <div style={{ padding: '3rem', borderLeft: '1px solid var(--border)', position: 'relative' }}>
-                  <span style={{ fontSize: '1rem', color: 'var(--accent)', fontWeight: 700, display: 'block', marginBottom: '1.5rem', fontFamily: 'var(--font-outfit)' }}>{step.num}</span>
+                  <span style={{ fontSize: '1rem', color: 'var(--accent)', fontWeight: 700, display: 'block', marginBottom: '1.5rem', fontFamily: 'var(--font-sans)' }}>{step.num}</span>
                   <h3 className="serif" style={{ fontSize: '2.2rem', marginBottom: '1.5rem', fontWeight: 400 }}>{step.title}</h3>
                   <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8', fontSize: '1.1rem' }}>{step.desc}</p>
                 </div>
@@ -377,6 +472,137 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Obra Section - Calidad Constructiva en Proceso */}
+      <section id="obra" style={{ backgroundColor: 'var(--bg-secondary)', padding: '12rem 0' }}>
+        <div className="container">
+          <Reveal>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem', marginBottom: '5rem' }}>
+              <div>
+                <span className="hero-tagline" style={{ letterSpacing: '0.25rem' }}>Obra</span>
+                <h2 className="serif" style={{ fontSize: '3.8rem', marginTop: '0.8rem', fontWeight: 400, lineHeight: '1.05' }}>Rigor en Ejecución.</h2>
+              </div>
+              <p style={{ color: 'var(--text-secondary)', maxWidth: '460px', fontSize: '1.05rem', lineHeight: '1.7', fontWeight: 300 }}>
+                Registros directos de nuestras obras en proceso. Documentamos armaduras, encofrados, aislaciones y mampostería porque la excelencia final se construye en la estructura.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="obra-grid">
+            {obraPhotos.map((photo, idx) => (
+              <Reveal key={photo.src} delay={idx * 0.1}>
+                <div
+                  className="obra-card"
+                  onClick={() => setSelectedObraIndex(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedObraIndex(idx);
+                    }
+                  }}
+                >
+                  <div style={{ position: 'relative', width: '100%', aspectRatio: '3 / 4', overflow: 'hidden' }}>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      className="obra-img"
+                      style={{ objectFit: 'cover' }}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.35) 45%, transparent 100%)',
+                        pointerEvents: 'none'
+                      }}
+                    />
+                    <div style={{ position: 'absolute', top: '1.2rem', left: '1.2rem', backgroundColor: 'rgba(10,10,10,0.7)', backdropFilter: 'blur(8px)', padding: '0.35rem 0.8rem', border: '1px solid var(--border)', borderRadius: '2px' }}>
+                      <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.12rem', color: 'var(--accent)', fontWeight: 500 }}>{photo.stage}</span>
+                    </div>
+                    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.5rem' }}>
+                      <h3 className="serif" style={{ fontSize: '1.4rem', fontWeight: 400, lineHeight: '1.2', marginBottom: '0.5rem' }}>{photo.title}</h3>
+                      <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: '1.5', fontWeight: 300 }}>{photo.detail}</p>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* Lightbox de Obra */}
+        <AnimatePresence>
+          {selectedObraIndex !== null && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              style={{
+                position: 'fixed',
+                inset: 0,
+                backgroundColor: 'rgba(5, 5, 5, 0.97)',
+                zIndex: 9999,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '2rem'
+              }}
+              onClick={() => setSelectedObraIndex(null)}
+            >
+              <button
+                onClick={(e) => { e.stopPropagation(); setSelectedObraIndex(null); }}
+                style={{ position: 'fixed', top: '1.5rem', right: '2.5rem', background: 'none', border: 'none', color: 'white', fontSize: '2.5rem', cursor: 'pointer', zIndex: 10001, padding: '0.5rem' }}
+                aria-label="Cerrar"
+              >
+                ×
+              </button>
+
+              <div
+                onClick={(e) => e.stopPropagation()}
+                style={{ position: 'relative', width: '100%', maxWidth: '1000px', height: '72vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Image
+                  src={obraPhotos[selectedObraIndex].src}
+                  alt={obraPhotos[selectedObraIndex].alt}
+                  fill
+                  style={{ objectFit: 'contain' }}
+                  priority
+                />
+                <button
+                  onClick={() => setSelectedObraIndex((selectedObraIndex - 1 + obraPhotos.length) % obraPhotos.length)}
+                  className="btn-slider-small"
+                  style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', zIndex: 20 }}
+                  aria-label="Foto anterior"
+                >
+                  ←
+                </button>
+                <button
+                  onClick={() => setSelectedObraIndex((selectedObraIndex + 1) % obraPhotos.length)}
+                  className="btn-slider-small"
+                  style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', zIndex: 20 }}
+                  aria-label="Foto siguiente"
+                >
+                  →
+                </button>
+              </div>
+
+              <div onClick={(e) => e.stopPropagation()} style={{ textAlign: 'center', maxWidth: '640px', marginTop: '1.5rem' }}>
+                <span style={{ fontSize: '0.7rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.2rem' }}>
+                  {obraPhotos[selectedObraIndex].stage} · {selectedObraIndex + 1} / {obraPhotos.length}
+                </span>
+                <h3 className="serif" style={{ fontSize: '2rem', fontWeight: 400, margin: '0.5rem 0' }}>{obraPhotos[selectedObraIndex].title}</h3>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6', fontWeight: 300 }}>
+                  {obraPhotos[selectedObraIndex].detail}
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* Services Section - More space */}
@@ -616,6 +842,29 @@ export default function Home() {
   );
 }
 
+// Helper para renderizar guiones rectos y proporcionados en títulos editoriales
+function renderEditorialTitle(text: string) {
+  if (!text.includes('-')) return text;
+  return text.split('-').map((part, i, arr) => (
+    <span key={i}>
+      {part}
+      {i < arr.length - 1 && (
+        <span
+          style={{
+            fontFamily: 'var(--font-sans)',
+            fontWeight: 300,
+            display: 'inline-block',
+            transform: 'translateY(-0.02em)',
+            margin: '0 0.04em',
+          }}
+        >
+          -
+        </span>
+      )}
+    </span>
+  ));
+}
+
 // Helper para revelar contenido al hacer scroll
 function Reveal({ children, delay = 0, x = 0, y = 30, style = {} }: any) {
   const ref = useRef(null);
@@ -635,7 +884,7 @@ function Reveal({ children, delay = 0, x = 0, y = 30, style = {} }: any) {
 }
 
 // Componente de Slider tipo "Obra" con transición de lujo
-function ProjectSlider({ title, type, description, images, stats, mirrored = false }: any) {
+function ProjectSlider({ title, type, description, images, specs, mirrored = false }: any) {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(0);
 
@@ -673,7 +922,7 @@ function ProjectSlider({ title, type, description, images, stats, mirrored = fal
   return (
     <div className="project-slider-wrapper" style={{ marginTop: '4rem' }}>
       {/* Área de Imagen con Revelado de Lujo */}
-      <div className="project-image-container" style={{ position: 'relative', width: '100%', height: '75vh', overflow: 'hidden', borderRadius: '4px', backgroundColor: '#000' }}>
+      <div className="project-image-container" style={{ position: 'relative', width: '100%', height: '75vh', overflow: 'hidden', borderRadius: '4px', backgroundColor: '#060606' }}>
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={current}
@@ -690,21 +939,15 @@ function ProjectSlider({ title, type, description, images, stats, mirrored = fal
             style={{ position: 'absolute', width: '100%', height: '100%' }}
           >
             <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
-              <motion.div
-                animate={{ scale: [1.1, 1] }}
-                transition={{ duration: 10, repeat: Infinity, repeatType: "reverse" }}
-                style={{ width: '100%', height: '100%' }}
-              >
-                <Image
-                  src={images[current].src}
-                  alt={images[current].alt}
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'center' }}
-                  priority
-                />
-              </motion.div>
-              {/* Overlay de lujo para profundidad */}
-              <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%)' }}></div>
+              <Image
+                src={images[current].src}
+                alt={images[current].alt}
+                fill
+                style={{ objectFit: 'contain', objectPosition: 'center' }}
+                priority
+              />
+              {/* Overlay sutil inferior */}
+              <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to bottom, rgba(0,0,0,0) 75%, rgba(0,0,0,0.45) 100%)', pointerEvents: 'none' }}></div>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -735,23 +978,17 @@ function ProjectSlider({ title, type, description, images, stats, mirrored = fal
         <Reveal style={{ order: mirrored ? 2 : 1 }}>
           <div style={{ textAlign: mirrored ? 'right' : 'left' }}>
             <span className="project-type" style={{ color: 'var(--accent)', fontWeight: 600, letterSpacing: '0.2rem' }}>{type}</span>
-            <h3 className="serif" style={{ fontSize: '3.8rem', margin: '1rem 0', fontWeight: 400, letterSpacing: '0.02rem', lineHeight: '1' }}>{title}</h3>
+            <h3 className="serif" style={{ fontSize: '3.8rem', margin: '1rem 0', fontWeight: 400, letterSpacing: '0.02rem', lineHeight: '1' }}>{renderEditorialTitle(title)}</h3>
             <p style={{ color: 'var(--accent)', fontSize: '0.85rem', letterSpacing: '0.1rem', marginTop: '1.5rem', textTransform: 'uppercase' }}>{images[current].label}</p>
 
-            {stats && (
-              <div style={{ marginTop: '2.5rem', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', borderTop: '1px solid var(--border)', paddingTop: '2rem', justifyContent: mirrored ? 'flex-end' : 'flex-start' }}>
-                <div>
-                  <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>Lote</span>
-                  <p style={{ fontSize: '1.2rem', color: 'white', fontWeight: 300, marginTop: '0.3rem' }}>{stats.lote}</p>
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>Cubierta</span>
-                  <p style={{ fontSize: '1.2rem', color: 'white', fontWeight: 300, marginTop: '0.3rem' }}>{stats.cubiertos}</p>
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>Semic.</span>
-                  <p style={{ fontSize: '1.2rem', color: 'white', fontWeight: 300, marginTop: '0.3rem' }}>{stats.semicubiertos}</p>
-                </div>
+            {specs && specs.length > 0 && (
+              <div style={{ marginTop: '2.5rem', display: 'grid', gridTemplateColumns: `repeat(${specs.length}, 1fr)`, gap: '1.5rem', borderTop: '1px solid var(--border)', paddingTop: '2rem', justifyContent: mirrored ? 'flex-end' : 'flex-start' }}>
+                {specs.map((spec: { label: string; value: string }) => (
+                  <div key={spec.label}>
+                    <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>{spec.label}</span>
+                    <p style={{ fontSize: '1rem', lineHeight: '1.35', color: 'white', fontWeight: 300, marginTop: '0.35rem' }}>{spec.value}</p>
+                  </div>
+                ))}
               </div>
             )}
           </div>
