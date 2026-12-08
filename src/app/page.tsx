@@ -10,6 +10,7 @@ export default function Home() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [selectedProject, setSelectedProject] = useState<any>(null);
   const [selectedObraIndex, setSelectedObraIndex] = useState<number | null>(null);
+  const [activeBimIndex, setActiveBimIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -84,7 +85,9 @@ export default function Home() {
       thumbnail: "/img/malabia-01.png",
       images: [
         { src: "/img/malabia-01.png", alt: "Malabia 2360 - Baño Completo", label: "Baño Completo - Calacatta & Garganta LED Perimetral" },
-        { src: "/img/malabia-02.png", alt: "Malabia 2360 - Vanitory en Nogal", label: "Vanitory Flotante en Nogal & Bacha Integrada" }
+        { src: "/img/malabia-02.png", alt: "Malabia 2360 - Vanitory en Nogal", label: "Vanitory Flotante en Nogal & Bacha Integrada" },
+        { src: "/img/malabia-03.jpeg", alt: "Malabia 2360 - Baño en Suite con Bañera Exenta", label: "Suite Principal - Bañera Exenta, Ducha & Nichos Iluminados" },
+        { src: "/img/malabia-04.jpeg", alt: "Malabia 2360 - Vanitory en Nogal Suite", label: "Suite Principal - Vanitory en Nogal & Espejo a Medida" }
       ]
     }
   ];
@@ -117,6 +120,65 @@ export default function Home() {
       stage: "04 · Cubierta",
       title: "Tabiquería & Estructura de Cubierta",
       detail: "Definición de núcleos húmedos, bajadas sanitarias y alineación de viguetas previo al cierre de losa."
+    }
+  ];
+
+  const bimSystems = [
+    {
+      code: "01",
+      label: "Modelo 3D",
+      subtitle: "Arquitectura & Volumetría",
+      src: "/img/01_portada.png",
+      alt: "Modelo BIM 3D Casa ST-332 - Portada"
+    },
+    {
+      code: "02",
+      label: "Red Integral",
+      subtitle: "Coordinación MEP Completa",
+      src: "/img/02_todas.png",
+      alt: "Modelo BIM Casa ST-332 - Todas las instalaciones"
+    },
+    {
+      code: "03",
+      label: "Agua Fría y Caliente",
+      subtitle: "Instalación Sanitaria",
+      src: "/img/03_agua.png",
+      alt: "Modelo BIM Casa ST-332 - Agua fría y caliente"
+    },
+    {
+      code: "04",
+      label: "Calefacción",
+      subtitle: "Radiadores por Ambiente",
+      src: "/img/04_calefaccion.png",
+      alt: "Modelo BIM Casa ST-332 - Calefacción por radiadores"
+    },
+    {
+      code: "05",
+      label: "Gas",
+      subtitle: "Tendido Reglamentario",
+      src: "/img/05_gas.png",
+      alt: "Modelo BIM Casa ST-332 - Instalación de gas"
+    },
+    {
+      code: "06",
+      label: "Cloacas",
+      subtitle: "Pendientes & Ventilaciones",
+      src: "/img/06_cloacas.png",
+      alt: "Modelo BIM Casa ST-332 - Desagües cloacales"
+    },
+    {
+      code: "07",
+      label: "Pluviales",
+      subtitle: "Escurrimiento & Bajadas",
+      src: "/img/07_pluviales.png",
+      alt: "Modelo BIM Casa ST-332 - Desagües pluviales"
+    },
+    {
+      code: "08",
+      label: "En Obra",
+      subtitle: "Armado de Losa Validado",
+      src: "/img/08_obra.png",
+      alt: "Casa ST-332 - Armado de losa en obra"
     }
   ];
 
@@ -173,7 +235,7 @@ export default function Home() {
       <header className={`${scrolled ? 'scrolled' : ''} ${mobileMenuOpen ? 'active' : ''}`}>
         <a href="#" style={{ textDecoration: 'none', color: 'inherit' }}>
           <div style={{ display: 'flex', flexDirection: 'column', width: 'fit-content', cursor: 'pointer' }}>
-            <div className="logo" style={{ marginBottom: '-5px', letterSpacing: '0.84rem', marginRight: '-0.84rem', fontSize: '1.8rem', fontWeight: 700 }}>CANTIERE</div>
+            <div className="logo brand-logo-text" style={{ marginBottom: '-5px', letterSpacing: '0.84rem', marginRight: '-0.84rem', fontSize: '1.8rem', fontWeight: 700 }}>CANTIERE</div>
             <span style={{ fontSize: '0.55rem', letterSpacing: '0.12rem', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 500, borderTop: '1px solid rgba(212, 175, 55, 0.4)', paddingTop: '4px', marginTop: '4px', textAlign: 'center' }}>Arquitectura & Construcción</span>
           </div>
         </a>
@@ -210,7 +272,8 @@ export default function Home() {
             { label: 'Estudio', href: '#about' },
             { label: 'Proceso', href: '#process' },
             { label: 'Obra', href: '#obra' },
-            { label: 'Servicios', href: '#services' }
+            { label: 'Servicios', href: '#services' },
+            { label: 'Contactar', href: '#contact' }
           ].map((item, i) => (
             <div key={item.label} style={{ transitionDelay: `${i * 0.1}s` }} className="mobile-nav-link">
               <a
@@ -251,7 +314,7 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="hero-tagline"
           >
-            DISEÑO Y EJECUCIÓN
+            DISEÑO, DIRECCIÓN Y EJECUCIÓN
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -301,38 +364,40 @@ export default function Home() {
       </section>
 
       {/* Projects Section - Scalable Grid */}
-      <section id="projects" className="container" style={{ padding: '10rem 0' }}>
-        <Reveal>
-          <div style={{ marginBottom: '5.5rem' }}>
-            <span className="hero-tagline" style={{ letterSpacing: '0.2rem' }}>Seleccionados</span>
-            <h2 className="serif" style={{ fontSize: '3.5rem', marginTop: '1rem', fontWeight: 400 }}>Visión y Cantiere.</h2>
-          </div>
-        </Reveal>
+      <section id="projects">
+        <div className="container">
+          <Reveal>
+            <div style={{ marginBottom: '4.5rem' }}>
+              <span className="hero-tagline" style={{ letterSpacing: '0.2rem' }}>Seleccionados</span>
+              <h2 className="serif" style={{ fontSize: '3.5rem', marginTop: '1rem', fontWeight: 400 }}>Visión y Cantiere.</h2>
+            </div>
+          </Reveal>
 
-        <div className="projects-grid">
-          {projects.map((project, idx) => (
-            <Reveal key={project.id} delay={idx * 0.1}>
-              <div
-                className="project-card"
-                style={{ cursor: 'pointer', position: 'relative', overflow: 'hidden', borderRadius: '4px' }}
-                onClick={() => setSelectedProject(project)}
-              >
-                <div style={{ position: 'relative', height: '100%', width: '100%', overflow: 'hidden' }}>
-                  <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.8 }} style={{ height: '100%' }}>
-                    <Image src={project.thumbnail} alt={project.title} fill style={{ objectFit: 'cover' }} />
-                  </motion.div>
-                  <div className="card-overlay" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2.5rem', background: 'linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 55%, transparent 100%)', transition: '0.3s' }}>
-                    <span style={{ fontSize: '0.65rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.15rem' }}>{project.type}</span>
-                    <h3 className="serif" style={{ fontSize: '2rem', marginTop: '0.5rem' }}>{renderEditorialTitle(project.title)}</h3>
-                    <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', opacity: 0 }} className="card-cta">
-                      <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.1rem' }}>Ver Proyecto</span>
-                      <div style={{ width: '30px', height: '1px', backgroundColor: 'var(--accent)' }}></div>
+          <div className="projects-grid">
+            {projects.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 0.1}>
+                <div
+                  className="project-card"
+                  style={{ cursor: 'pointer', position: 'relative', overflow: 'hidden', borderRadius: '4px' }}
+                  onClick={() => setSelectedProject(project)}
+                >
+                  <div style={{ position: 'relative', height: '100%', width: '100%', overflow: 'hidden' }}>
+                    <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.8 }} style={{ height: '100%' }}>
+                      <Image src={project.thumbnail} alt={project.title} fill style={{ objectFit: 'cover' }} />
+                    </motion.div>
+                    <div className="card-overlay" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2.5rem', background: 'linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 55%, transparent 100%)', transition: '0.3s' }}>
+                      <span style={{ fontSize: '0.65rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.15rem' }}>{project.type}</span>
+                      <h3 className="serif" style={{ fontSize: '2rem', marginTop: '0.5rem' }}>{renderEditorialTitle(project.title)}</h3>
+                      <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', opacity: 0 }} className="card-cta">
+                        <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.1rem' }}>Ver Proyecto</span>
+                        <div style={{ width: '30px', height: '1px', backgroundColor: 'var(--accent)' }}></div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
 
         {/* Modal Portfólio */}
@@ -342,12 +407,13 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.98)', zIndex: 9999, overflowY: 'auto', padding: '5rem 0' }}
+              className="project-modal-overlay"
               onClick={() => setSelectedProject(null)}
             >
               <button
                 onClick={(e) => { e.stopPropagation(); setSelectedProject(null); }}
-                style={{ position: 'fixed', top: '2rem', right: '3rem', background: 'none', border: 'none', color: 'white', fontSize: '2.5rem', cursor: 'pointer', zIndex: 10001, padding: '1rem' }}
+                style={{ position: 'fixed', top: '1rem', right: '1.5rem', background: 'none', border: 'none', color: 'white', fontSize: '2.5rem', cursor: 'pointer', zIndex: 10001, padding: '0.5rem 1rem' }}
+                aria-label="Cerrar"
               >
                 ×
               </button>
@@ -366,21 +432,21 @@ export default function Home() {
         </AnimatePresence>
       </section>
 
-      <section id="about" ref={aboutRef} style={{ backgroundColor: 'var(--bg-secondary)', overflow: 'hidden', minHeight: '120vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '15rem 0' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.5fr', gap: '8rem', alignItems: 'center' }}>
+      <section id="about" ref={aboutRef} className="section-about" style={{ backgroundColor: 'var(--bg-secondary)', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="container about-grid">
           <Reveal>
             <div>
               <span className="hero-tagline">El Estudio</span>
               <h2 className="serif" style={{ fontSize: '4.5rem', margin: '1rem 0', fontWeight: 400, lineHeight: '1' }}>Hacer &<br />Construir.</h2>
-              <div style={{ width: '60px', height: '2px', backgroundColor: 'var(--accent)', marginBottom: '3rem', marginTop: '1.5rem' }}></div>
+              <div style={{ width: '60px', height: '2px', backgroundColor: 'var(--accent)', marginBottom: '2.5rem', marginTop: '1.5rem' }}></div>
 
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.3rem', marginBottom: '2.5rem', lineHeight: '1.8', fontWeight: 300 }}>
-                Fundado por el **Arq. Santiago Grasso**, graduado de la Universidad Torcuato Di Tella,
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'clamp(1.05rem, 1.5vw, 1.3rem)', marginBottom: '2.5rem', lineHeight: '1.8', fontWeight: 300 }}>
+                Fundado por el <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Arq. Santiago Grasso</strong>, graduado de la Universidad Torcuato Di Tella,
                 Cantiere nace de una conexión profunda con el "hacer". Su nombre es un homenaje al legado familiar
                 y a la pasión por la construcción real y tangible.
               </p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', marginBottom: '4rem' }}>
+              <div className="about-pillars">
                 <div>
                   <h4 style={{ color: 'var(--accent)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1rem', marginBottom: '1rem' }}>Obra Directa</h4>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.6' }}>Controlamos cada etapa del proceso. Nuestra visión nace en el tablero y se concreta en el campo, sin intermediarios que diluyan la calidad.</p>
@@ -391,7 +457,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="stats" style={{ display: 'flex', gap: '5rem', borderTop: '1px solid var(--border)', paddingTop: '4rem', backgroundColor: 'transparent', padding: '4rem 0' }}>
+              <div className="about-stats">
                 <div className="stat-item" style={{ textAlign: 'left' }}>
                   <span className="stat-number" style={{ fontSize: '3rem' }}>5+</span>
                   <span className="stat-label" style={{ fontSize: '0.7rem' }}>Años de Trayectoria</span>
@@ -404,7 +470,7 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gridTemplateRows: 'repeat(12, 1fr)', gap: '1.5rem', height: '90vh', position: 'relative' }}>
+          <div className="about-collage">
             {/* Imagen 1: Obra (Chica - B&N) */}
             <motion.div style={{ gridColumn: '1 / 6', gridRow: '1 / 7', position: 'relative', overflow: 'hidden', borderRadius: '4px', zIndex: 2, y: y1 }}>
               <Reveal delay={0.2} style={{ height: '100%' }}>
@@ -433,11 +499,11 @@ export default function Home() {
             </motion.div>
 
             {/* Float Director Tag */}
-            <div style={{ position: 'absolute', bottom: '0', right: '-3rem', zIndex: 10 }}>
+            <div className="director-card">
               <Reveal delay={0.8} x={20}>
-                <div style={{ padding: '2.5rem 3rem', backgroundColor: 'rgba(10,10,10,0.95)', borderLeft: '4px solid var(--accent)', backdropFilter: 'blur(20px)', boxShadow: '20px 20px 60px rgba(0,0,0,0.5)' }}>
+                <div className="director-card-inner" style={{ padding: '2.5rem 3rem', backgroundColor: 'rgba(10,10,10,0.95)', borderLeft: '4px solid var(--accent)', backdropFilter: 'blur(20px)', boxShadow: '20px 20px 60px rgba(0,0,0,0.5)' }}>
                   <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: 'var(--accent)', letterSpacing: '0.3rem', display: 'block', marginBottom: '0.5rem' }}>Director</span>
-                  <h4 className="serif" style={{ fontSize: '1.8rem', fontWeight: 400, letterSpacing: '0.05rem' }}>Arq. Santiago Grasso</h4>
+                  <h4 className="serif" style={{ fontSize: 'clamp(1.25rem, 2vw, 1.8rem)', fontWeight: 400, letterSpacing: '0.05rem' }}>Arq. Santiago Grasso</h4>
                   <div style={{ marginTop: '1rem', width: '30px', height: '1px', backgroundColor: 'var(--border)' }}></div>
                 </div>
               </Reveal>
@@ -447,16 +513,16 @@ export default function Home() {
       </section>
 
       {/* Process Section - High End Methodology */}
-      <section id="process" style={{ backgroundColor: 'var(--bg-dark)', padding: '15rem 0' }}>
+      <section id="process" className="section-process" style={{ backgroundColor: 'var(--bg-dark)' }}>
         <div className="container">
           <Reveal>
-            <div style={{ marginBottom: '8rem', textAlign: 'center' }}>
+            <div style={{ marginBottom: '6rem', textAlign: 'center' }}>
               <span className="hero-tagline">Metodología</span>
               <h2 className="serif" style={{ fontSize: '4rem', fontWeight: 400 }}>El Camino Cantiere.</h2>
             </div>
           </Reveal>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '3.5rem' }}>
             {[
               { num: '01', title: 'Conceptualización', desc: 'Traducimos tus deseos en un lenguaje arquitectónico único. Definimos la volumetría y la relación con el entorno.' },
               { num: '02', title: 'Proyecto Ejecutivo', desc: 'Documentación técnica con máximo nivel de detalle. Planimetría, instalaciones y especificación de materiales.' },
@@ -471,11 +537,92 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+
+          {/* Metodología BIM - Caso Real ST-332 */}
+          <div className="bim-showcase">
+            <Reveal>
+              <div>
+                <span className="hero-tagline" style={{ letterSpacing: '0.22rem' }}>Metodología BIM · Caso ST-332</span>
+                <h3 className="serif" style={{ fontSize: '3.2rem', fontWeight: 400, lineHeight: '1.08', marginTop: '0.8rem' }}>
+                  Del Modelo Digital<br />a la Obra Real.
+                </h3>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: '1.8', fontWeight: 300, marginTop: '1.5rem', maxWidth: '540px' }}>
+                  Cada obra de Cantiere se modela completa en BIM antes de empezar. Coordinamos arquitectura e instalaciones en 3D para anticipar interferencias, evitar roturas y cumplir el presupuesto con precisión.
+                </p>
+
+                <div className="bim-tabs">
+                  {bimSystems.map((sys, idx) => {
+                    const isActive = idx === activeBimIndex;
+                    return (
+                      <button
+                        key={sys.code}
+                        type="button"
+                        onClick={() => setActiveBimIndex(idx)}
+                        className={`bim-tab ${isActive ? 'active' : ''}`}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem' }}>
+                          <span style={{ fontSize: '0.7rem', color: 'var(--accent)', fontWeight: 600, letterSpacing: '0.1rem' }}>{sys.code}</span>
+                          <span style={{ fontSize: '0.9rem', fontWeight: isActive ? 600 : 400, color: 'var(--text-primary)' }}>{sys.label}</span>
+                        </div>
+                        <span style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.25rem', paddingLeft: '1.6rem' }}>
+                          {sys.subtitle}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '2rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveBimIndex((activeBimIndex - 1 + bimSystems.length) % bimSystems.length)}
+                    className="btn-slider-small"
+                    aria-label="Lámina BIM anterior"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveBimIndex((activeBimIndex + 1) % bimSystems.length)}
+                    className="btn-slider-small"
+                    aria-label="Lámina BIM siguiente"
+                  >
+                    →
+                  </button>
+                  <span style={{ fontSize: '0.75rem', letterSpacing: '0.18rem', color: 'var(--text-secondary)', marginLeft: '0.5rem' }}>
+                    {bimSystems[activeBimIndex].code} / 0{bimSystems.length} · {bimSystems[activeBimIndex].label.toUpperCase()}
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.15}>
+              <div style={{ position: 'relative', width: '100%', maxWidth: '470px', aspectRatio: '4 / 5', margin: '0 auto', borderRadius: '4px', overflow: 'hidden', border: '1px solid var(--border)', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', backgroundColor: '#fff' }}>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={bimSystems[activeBimIndex].src}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    style={{ position: 'relative', width: '100%', height: '100%' }}
+                  >
+                    <Image
+                      src={bimSystems[activeBimIndex].src}
+                      alt={bimSystems[activeBimIndex].alt}
+                      fill
+                      style={{ objectFit: 'contain' }}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* Obra Section - Calidad Constructiva en Proceso */}
-      <section id="obra" style={{ backgroundColor: 'var(--bg-secondary)', padding: '12rem 0' }}>
+      <section id="obra" className="section-obra" style={{ backgroundColor: 'var(--bg-secondary)' }}>
         <div className="container">
           <Reveal>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem', marginBottom: '5rem' }}>
@@ -615,7 +762,7 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2.5rem' }}>
             {[
               { title: 'Planificación Arquitectónica', desc: 'Conceptualización de espacios que respiran e inspiran. Desde el primer trazo hasta el proyecto ejecutivo final.', icon: '📐' },
               { title: 'Interiorismo y Diseño', desc: 'Detalles que armonizan con la estructura y el alma del hogar. Mobiliario, iluminación y materialidad curada.', icon: '🪑' },
@@ -640,26 +787,26 @@ export default function Home() {
 
       {/* Contact Section - Full Screen Lead Generation */}
       <section id="contact" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', backgroundColor: 'var(--bg-dark)', borderTop: '1px solid var(--border)' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '8rem', alignItems: 'flex-start' }}>
+        <div className="container contact-grid">
           <div>
-            <span className="hero-tagline">Comenzá tu Proyectó</span>
+            <span className="hero-tagline">Comenzá tu Proyecto</span>
             <h2 className="serif" style={{ fontSize: '4.5rem', margin: '1rem 0', fontWeight: 400, lineHeight: '1' }}>Hablemos.</h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', marginBottom: '3rem', lineHeight: '1.7', marginTop: '2rem' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: 'clamp(1rem, 1.5vw, 1.2rem)', marginBottom: '3rem', lineHeight: '1.7', marginTop: '2rem' }}>
               Estamos listos para transformar tu visión en una obra de arte técnica. Dejanos tus datos y nos pondremos en contacto a la brevedad.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               <div>
                 <span style={{ fontSize: '0.7rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1rem' }}>Email</span>
-                <p style={{ fontSize: '1.2rem' }}>cantiere.obra@gmail.com</p>
+                <p style={{ fontSize: '1.15rem', wordBreak: 'break-word' }}>cantiere.obra@gmail.com</p>
               </div>
               <div>
                 <span style={{ fontSize: '0.7rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1rem' }}>WhatsApp</span>
-                <p style={{ fontSize: '1.2rem' }}>+54 9 11 5833 9630</p>
+                <p style={{ fontSize: '1.15rem' }}>+54 9 11 5833 9630</p>
               </div>
             </div>
           </div>
 
-          <div style={{ backgroundColor: 'rgba(255,255,255,0.02)', padding: '4rem', border: '1px solid var(--border)', borderRadius: '4px', backdropFilter: 'blur(20px)', minHeight: '500px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <div className="contact-form-box">
             <AnimatePresence mode="wait">
               {formState === 'success' ? (
                 <motion.div
@@ -769,12 +916,12 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer style={{ padding: '6rem 10%', borderTop: '1px solid var(--border)', position: 'relative' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '4rem' }}>
-          <div style={{ gridColumn: 'span 2' }}>
+      <footer className="footer-wrap">
+        <div className="container footer-grid">
+          <div className="footer-brand">
             <a href="#" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div style={{ display: 'flex', flexDirection: 'column', width: 'fit-content', marginBottom: '2.5rem', cursor: 'pointer' }}>
-                <div className="logo" style={{ marginBottom: '-5px', letterSpacing: '0.67rem', marginRight: '-0.67rem', fontSize: '1.8rem', fontWeight: 700 }}>CANTIERE</div>
+                <div className="logo brand-logo-text" style={{ marginBottom: '-5px', letterSpacing: '0.67rem', marginRight: '-0.67rem', fontSize: '1.8rem', fontWeight: 700 }}>CANTIERE</div>
                 <span style={{ fontSize: '0.55rem', letterSpacing: '0.12rem', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 500, borderTop: '1px solid rgba(212, 175, 55, 0.4)', paddingTop: '4px', marginTop: '4px', textAlign: 'center' }}>Arquitectura & Construcción</span>
               </div>
             </a>
@@ -796,12 +943,11 @@ export default function Home() {
           </div>
           <div>
             <h4 style={{ textTransform: 'uppercase', marginBottom: '1.5rem', letterSpacing: '0.1rem', fontSize: '0.8rem', color: 'var(--accent)' }}>Social</h4>
-            <p style={{ marginBottom: '0.5rem' }}><a href="#" className="footer-link">Instagram</a></p>
-            <p style={{ marginBottom: '0.5rem' }}><a href="#" className="footer-link">Pinterest</a></p>
-            <p style={{ marginBottom: '0.5rem' }}><a href="#" className="footer-link">LinkedIn</a></p>
+            <p style={{ marginBottom: '0.5rem' }}><a href="https://instagram.com/cantiere.arquitectura" target="_blank" rel="noopener noreferrer" className="footer-link">Instagram (@cantiere.arquitectura)</a></p>
+            <p style={{ marginBottom: '0.5rem' }}><a href="https://wa.me/5491158339630" target="_blank" rel="noopener noreferrer" className="footer-link">WhatsApp Directo</a></p>
           </div>
         </div>
-        <div style={{ marginTop: '6rem', paddingTop: '2rem', borderTop: '1px solid var(--border)', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.75rem', letterSpacing: '0.05rem' }}>
+        <div className="container" style={{ marginTop: '4.5rem', paddingTop: '2rem', borderTop: '1px solid var(--border)', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.75rem', letterSpacing: '0.05rem' }}>
           &copy; {new Date().getFullYear()} Cantiere Arquitectura & Construcción. Todos los derechos reservados.
         </div>
       </footer>
@@ -811,28 +957,8 @@ export default function Home() {
         href="https://wa.me/5491158339630"
         target="_blank"
         rel="noopener noreferrer"
-        style={{
-          position: 'fixed',
-          bottom: '2.5rem',
-          right: '2.5rem',
-          backgroundColor: 'rgba(10, 10, 10, 0.6)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          border: '1px solid var(--accent)',
-          color: 'var(--accent)',
-          padding: '1.2rem',
-          borderRadius: '50%',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 1000,
-          textDecoration: 'none',
-          transition: 'var(--transition)',
-          transform: 'scale(1)'
-        }}
-        onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
-        onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+        className="whatsapp-float-btn"
+        aria-label="WhatsApp"
       >
         <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.388-4.438 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
@@ -920,9 +1046,9 @@ function ProjectSlider({ title, type, description, images, specs, mirrored = fal
   };
 
   return (
-    <div className="project-slider-wrapper" style={{ marginTop: '4rem' }}>
+    <div className="project-slider-wrapper" style={{ marginTop: '2rem' }}>
       {/* Área de Imagen con Revelado de Lujo */}
-      <div className="project-image-container" style={{ position: 'relative', width: '100%', height: '75vh', overflow: 'hidden', borderRadius: '4px', backgroundColor: '#060606' }}>
+      <div className="project-image-container">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={current}
@@ -978,11 +1104,11 @@ function ProjectSlider({ title, type, description, images, specs, mirrored = fal
         <Reveal style={{ order: mirrored ? 2 : 1 }}>
           <div style={{ textAlign: mirrored ? 'right' : 'left' }}>
             <span className="project-type" style={{ color: 'var(--accent)', fontWeight: 600, letterSpacing: '0.2rem' }}>{type}</span>
-            <h3 className="serif" style={{ fontSize: '3.8rem', margin: '1rem 0', fontWeight: 400, letterSpacing: '0.02rem', lineHeight: '1' }}>{renderEditorialTitle(title)}</h3>
+            <h3 className="serif" style={{ fontSize: 'clamp(2.1rem, 5vw, 3.8rem)', margin: '1rem 0', fontWeight: 400, letterSpacing: '0.02rem', lineHeight: '1' }}>{renderEditorialTitle(title)}</h3>
             <p style={{ color: 'var(--accent)', fontSize: '0.85rem', letterSpacing: '0.1rem', marginTop: '1.5rem', textTransform: 'uppercase' }}>{images[current].label}</p>
 
             {specs && specs.length > 0 && (
-              <div style={{ marginTop: '2.5rem', display: 'grid', gridTemplateColumns: `repeat(${specs.length}, 1fr)`, gap: '1.5rem', borderTop: '1px solid var(--border)', paddingTop: '2rem', justifyContent: mirrored ? 'flex-end' : 'flex-start' }}>
+              <div className="project-specs-grid" style={{ justifyContent: mirrored ? 'flex-end' : 'flex-start' }}>
                 {specs.map((spec: { label: string; value: string }) => (
                   <div key={spec.label}>
                     <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05rem' }}>{spec.label}</span>
@@ -995,7 +1121,17 @@ function ProjectSlider({ title, type, description, images, specs, mirrored = fal
         </Reveal>
         <Reveal delay={0.2} x={mirrored ? -20 : 20} style={{ order: mirrored ? 1 : 2 }}>
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%' }}>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: '1.8', borderLeft: mirrored ? 'none' : '2px solid var(--accent)', borderRight: mirrored ? '2px solid var(--accent)' : 'none', paddingLeft: mirrored ? '0' : '2.5rem', paddingRight: mirrored ? '2.5rem' : '0', textAlign: mirrored ? 'right' : 'justify', hyphens: 'auto', fontWeight: 300 }}>
+            <p
+              className="project-desc-box"
+              style={{
+                borderLeft: mirrored ? 'none' : '2px solid var(--accent)',
+                borderRight: mirrored ? '2px solid var(--accent)' : 'none',
+                paddingLeft: mirrored ? '0' : '2.5rem',
+                paddingRight: mirrored ? '2.5rem' : '0',
+                textAlign: mirrored ? 'right' : 'justify',
+                hyphens: 'auto'
+              }}
+            >
               {description}
             </p>
           </div>
