@@ -200,7 +200,9 @@ select:focus-visible {
 }
 
 .panel {
-  margin: 0 40px;
+  width: calc(100% - 80px);
+  max-width: 1360px;
+  margin: 0 auto;
   border-radius: 40px;
   overflow: hidden;
 }
@@ -2267,7 +2269,9 @@ select:focus-visible {
 
   /* Panels on mobile */
   .panel {
-    margin: 0 10px;
+    width: calc(100% - 20px);
+    max-width: none;
+    margin: 0 auto;
     border-radius: 24px;
   }
 
